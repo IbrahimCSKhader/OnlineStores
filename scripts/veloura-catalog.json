@@ -1,0 +1,104 @@
+[
+  {
+    "key": "evening-black",
+    "name": "فستان طويل بطبعة الورود",
+    "category": "veloura-dresses",
+    "description": "تصميم طويل بطبعة ورود ملونة على أرضية سوداء. صورة توضيحية لتشكيلة مبدئية؛ يرجى التواصل لتأكيد توفر القطعة والمقاسات والخامة والسعر قبل الطلب.",
+    "images": [
+      "/wwwroot/store-branding/veloura/products/evening-black-1.webp",
+      "/wwwroot/store-branding/veloura/products/evening-black-2.webp",
+      "/wwwroot/store-branding/veloura/products/evening-black-3.webp"
+    ],
+    "sourceImages": [
+      "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-dresses/black-women's-gown/3.webp"
+    ],
+    "source": "https://dummyjson.com/products/177"
+  },
+  {
+    "key": "soft-green",
+    "name": "فستان أبيض بنقاط حمراء",
+    "category": "veloura-dresses",
+    "description": "فستان أبيض بنقشة نقاط حمراء وربطة جانبية. صورة توضيحية لتشكيلة مبدئية؛ يرجى التواصل لتأكيد توفر القطعة والمقاسات والخامة والسعر قبل الطلب.",
+    "images": [
+      "/wwwroot/store-branding/veloura/products/soft-green-1.webp",
+      "/wwwroot/store-branding/veloura/products/soft-green-2.webp",
+      "/wwwroot/store-branding/veloura/products/soft-green-3.webp"
+    ],
+    "sourceImages": [
+      "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-dresses/dress-pea/3.webp"
+    ],
+    "source": "https://dummyjson.com/products/180"
+  },
+  {
+    "key": "blue-day",
+    "name": "فستان بنقشة زرقاء",
+    "category": "veloura-everyday",
+    "description": "فستان بنقشة دوائر زرقاء وقصّة واسعة. صورة توضيحية لتشكيلة مبدئية؛ يرجى التواصل لتأكيد توفر القطعة والمقاسات والخامة والسعر قبل الطلب.",
+    "images": [
+      "/wwwroot/store-branding/veloura/products/blue-day-1.webp",
+      "/wwwroot/store-branding/veloura/products/blue-day-2.webp",
+      "/wwwroot/store-branding/veloura/products/blue-day-3.webp"
+    ],
+    "sourceImages": [
+      "https://cdn.dummyjson.com/product-images/tops/blue-frock/1.webp",
+      "https://cdn.dummyjson.com/product-images/tops/blue-frock/2.webp",
+      "https://cdn.dummyjson.com/product-images/tops/blue-frock/3.webp"
+    ],
+    "source": "https://dummyjson.com/products/162"
+  },
+  {
+    "key": "grey-elegance",
+    "name": "فستان رمادي بأزرار",
+    "category": "veloura-everyday",
+    "description": "فستان بدرجة رمادية فاتحة مع أزرار أمامية وحزام. صورة توضيحية لتشكيلة مبدئية؛ يرجى التواصل لتأكيد توفر القطعة والمقاسات والخامة والسعر قبل الطلب.",
+    "images": [
+      "/wwwroot/store-branding/veloura/products/grey-elegance-1.webp",
+      "/wwwroot/store-branding/veloura/products/grey-elegance-2.webp",
+      "/wwwroot/store-branding/veloura/products/grey-elegance-3.webp"
+    ],
+    "sourceImages": [
+      "https://cdn.dummyjson.com/product-images/tops/gray-dress/1.webp",
+      "https://cdn.dummyjson.com/product-images/tops/gray-dress/2.webp",
+      "https://cdn.dummyjson.com/product-images/tops/gray-dress/3.webp"
+    ],
+    "source": "https://dummyjson.com/products/164"
+  },
+  {
+    "key": "tartan",
+    "name": "فستان بنقشة المربعات",
+    "category": "veloura-dresses",
+    "description": "نقشة كلاسيكية تضيف حضوراً مميزاً لإطلالتكِ. صورة توضيحية لتشكيلة مبدئية؛ يرجى التواصل لتأكيد توفر القطعة والمقاسات والخامة والسعر قبل الطلب.",
+    "images": [
+      "/wwwroot/store-branding/veloura/products/tartan-1.webp",
+      "/wwwroot/store-branding/veloura/products/tartan-2.webp",
+      "/wwwroot/store-branding/veloura/products/tartan-3.webp"
+    ],
+    "sourceImages": [
+      "https://cdn.dummyjson.com/product-images/tops/tartan-dress/1.webp",
+      "https://cdn.dummyjson.com/product-images/tops/tartan-dress/2.webp",
+      "https://cdn.dummyjson.com/product-images/tops/tartan-dress/3.webp"
+    ],
+    "source": "https://dummyjson.com/products/166"
+  },
+  {
+    "key": "red-black-set",
+    "name": "فستان خمري بأكمام ملونة",
+    "category": "veloura-everyday",
+    "description": "فستان خمري بأكمام متباينة الألوان. صورة توضيحية لتشكيلة مبدئية؛ يرجى التواصل لتأكيد توفر القطعة والمقاسات والخامة والسعر قبل الطلب.",
+    "images": [
+      "/wwwroot/store-branding/veloura/products/red-black-set-1.webp",
+      "/wwwroot/store-branding/veloura/products/red-black-set-2.webp",
+      "/wwwroot/store-branding/veloura/products/red-black-set-3.webp"
+    ],
+    "sourceImages": [
+      "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/1.webp",
+      "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/2.webp",
+      "https://cdn.dummyjson.com/product-images/womens-dresses/marni-red-&-black-suit/3.webp"
+    ],
+    "source": "https://dummyjson.com/products/181"
+  }
+]
