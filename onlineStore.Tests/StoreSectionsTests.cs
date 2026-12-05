@@ -48,6 +48,18 @@ public class StoreSectionsTests
   Assert.IsType<BadRequestObjectResult>(await controller.Put(store.Id,dto,default));
   dto.Offers[offer.Id].Images.Clear(); dto.PremiumOfferId=Guid.NewGuid();
   Assert.IsType<BadRequestObjectResult>(await controller.Put(store.Id,dto,default));
+  dto.PremiumOfferId=null;
+  dto.DeliveryDiscount = new() { Enabled=true, MinimumOrder=600m, Percentage=60m };
+  dto.Policies = new() { Enabled=true, Introduction=new(){["A"]="أهلاً"}, Items=new(){new(){Icon="returns", Title=new(){["A"]="الإرجاع"}, Description=new(){["A"]="خلال أسبوع"}}} };
+  dto.CarouselImages = new(){"https://example.com/one.jpg"};
+  Assert.IsType<OkObjectResult>(await controller.Put(store.Id,dto,default));
+  db.ChangeTracker.Clear();
+  var updated = StoreAppearancePolicy.Read((await db.Set<StoreAppearance>().SingleAsync()).OverridesJson).Sections!;
+  Assert.Equal(60m,updated.DeliveryDiscount.Percentage);
+  Assert.Equal("الإرجاع",updated.Policies.Items[0].Title["A"]);
+  Assert.Single(updated.CarouselImages);
+  dto.DeliveryDiscount.Percentage=101m;
+  Assert.IsType<BadRequestObjectResult>(await controller.Put(store.Id,dto,default));
  }
  private class Actor : ICurrentUserService { public Guid? UserId=>Guid.Empty; public bool IsAuthenticated=>true; public bool IsSuperAdmin=>false; public bool IsStoreOwner=>true; }
  private class Ownership(Guid allowed) : IStoreOwnershipService { public Task<bool> UserOwnsStoreAsync(Guid storeId,Guid userId,CancellationToken ct=default)=>Task.FromResult(storeId==allowed); }

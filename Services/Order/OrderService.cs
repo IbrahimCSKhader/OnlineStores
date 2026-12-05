@@ -244,7 +244,11 @@ namespace onlineStore.Services.Order
                     if (totalAmount < 0)
                         totalAmount = 0;
 
-                    totalAmount += deliveryLocation?.Cost ?? 0m;
+                    var appearanceJson = await _context.Set<StoreAppearance>().AsNoTracking()
+                        .Where(x => x.StoreId == dto.StoreId).Select(x => x.OverridesJson).FirstOrDefaultAsync();
+                    var deliveryRule = StoreAppearancePolicy.Read(appearanceJson).Sections?.DeliveryDiscount;
+                    var deliveryCost = DeliveryDiscountPolicy.Apply(deliveryLocation?.Cost ?? 0m, totalAmount, deliveryRule);
+                    totalAmount += deliveryCost;
 
                     var pointsEarned = guest != null ? 0 : PurchasePointsPolicy.CalculatePointsFromCartItems(cartItems);
 
@@ -266,7 +270,7 @@ namespace onlineStore.Services.Order
                         DeliveryPhone = dto.DeliveryPhone.Trim(),
                         DeliveryLocationId = deliveryLocation?.Id,
                         DeliveryLocationName = deliveryLocation?.Name ?? "افتراضي",
-                        DeliveryCost = deliveryLocation?.Cost ?? 0m,
+                        DeliveryCost = deliveryCost,
                         CouponId = coupon?.Id,
                         StoreCustomerId = guest != null ? null : storeCustomerId,
                         CustomerName = dto.CustomerName?.Trim() ?? (checkoutCustomer == null ? null : (checkoutCustomer.FirstName + " " + checkoutCustomer.LastName).Trim()),
