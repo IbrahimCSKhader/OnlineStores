@@ -34,6 +34,7 @@ namespace onlineStore.Models
         public bool EnableLanguageSwitching { get; set; } = false;
         public bool EnableCustomerRegistrationPrompt { get; set; }
         public bool RequireCustomerLoginForCheckout { get; set; } = true;
+        public bool DeductInventoryOnOrderCreation { get; set; }
 
         public bool IsActive { get; set; } = true;
 

@@ -19,6 +19,9 @@ namespace onlineStore.Models.Orders
 
         public OrderStatus Status { get; set; } = OrderStatus.Pending;
 
+        // Records whether this order has already reduced inventory, regardless of status.
+        public bool InventoryReserved { get; set; }
+
         [Column(TypeName = "decimal(18,2)")]
         public decimal SubTotal { get; set; }
 

@@ -300,6 +300,23 @@ namespace onlineStore.Services.Order
                         order.Items.Add(orderItem);
                     }
 
+                    if (checkoutStore.DeductInventoryOnOrderCreation)
+                    {
+                        foreach (var cartItem in cartItems)
+                        {
+                            if (!cartItem.Product.TrackInventory)
+                                continue;
+
+                            var variant = resolvedCartItems[cartItem.Id].Variant;
+                            if (variant != null)
+                                variant.StockQuantity -= cartItem.Quantity;
+                            else
+                                cartItem.Product.StockQuantity -= cartItem.Quantity;
+                        }
+
+                        order.InventoryReserved = true;
+                    }
+
                     _context.Orders.Add(order);
                     var accountCustomer = await onlineStore.Services.CustomerStore.CustomerIdentity.ResolveAsync(
                         _context, dto.StoreId, order.CustomerName, order.DeliveryPhone, order.StoreCustomerId);
@@ -760,18 +777,20 @@ namespace onlineStore.Services.Order
             if (previousStatus == nextStatus)
                 return;
 
-            var hadInventoryReserved = IsInventoryReservedStatus(previousStatus);
+            var hadInventoryReserved = order.InventoryReserved;
             var shouldReserveInventory = IsInventoryReservedStatus(nextStatus);
 
             if (!hadInventoryReserved && shouldReserveInventory)
             {
                 ReserveInventoryForConfirmedOrder(order);
+                order.InventoryReserved = true;
                 return;
             }
 
             if (hadInventoryReserved && !shouldReserveInventory)
             {
                 RestoreInventoryForCancelledOrder(order);
+                order.InventoryReserved = false;
             }
         }
 

@@ -75,6 +75,8 @@ public class GuestCheckoutTests
         Assert.True(detail!.IsGuest);
         Assert.Equal("City", detail.DeliveryCity);
         Assert.Null(await f.Orders.GetUserOrderByIdAsync(Guid.NewGuid(), result.Id));
+        Assert.Equal(10, (await f.Db.Products.SingleAsync()).StockQuantity);
+        Assert.False((await f.Db.Orders.SingleAsync()).InventoryReserved);
         await f.Orders.UpdateOrderStatusAsync(result.Id, new() { Status = OrderStatus.Confirmed });
         Assert.Equal(8, (await f.Db.Products.SingleAsync()).StockQuantity);
     }
@@ -99,6 +101,46 @@ public class GuestCheckoutTests
         var profile = Assert.Single(await f.Db.StoreCustomers.ToListAsync());
         Assert.True(profile.IsGuestProfile);
         Assert.Empty(profile.PasswordHash);
+    }
+
+    [Fact]
+    public async Task VelmoraReservesAtCheckoutWithoutDoubleDeductionAndRestoresOnCancellation()
+    {
+        await using var f = new Fixture(); await f.Initialize();
+        f.Store.Slug = "velmora-kids";
+        f.Store.DeductInventoryOnOrderCreation = true;
+        await f.Db.SaveChangesAsync();
+
+        var order = await f.Orders.CreateGuestOrderAsync(f.Request());
+        Assert.Equal(8, (await f.Db.Products.SingleAsync()).StockQuantity);
+        Assert.True((await f.Db.Orders.SingleAsync()).InventoryReserved);
+
+        await f.Orders.UpdateOrderStatusAsync(order.Id, new() { Status = OrderStatus.Confirmed });
+        Assert.Equal(8, (await f.Db.Products.SingleAsync()).StockQuantity);
+
+        await f.Orders.UpdateOrderStatusAsync(order.Id, new() { Status = OrderStatus.Cancelled });
+        Assert.Equal(10, (await f.Db.Products.SingleAsync()).StockQuantity);
+        Assert.False((await f.Db.Orders.SingleAsync()).InventoryReserved);
+    }
+
+    [Fact]
+    public async Task ImmediateDeductionUsesVariantStock()
+    {
+        await using var f = new Fixture(); await f.Initialize();
+        f.Store.DeductInventoryOnOrderCreation = true;
+        var variant = new ProductVariant { Product = f.Product, Name = "Small", StockQuantity = 3,
+            IsActive = true, IsDefault = true };
+        f.Db.Add(variant);
+        await f.Db.SaveChangesAsync();
+
+        var request = f.Request();
+        request.Items[0].VariantId = variant.Id;
+        var order = await f.Orders.CreateGuestOrderAsync(request);
+        Assert.Equal(1, (await f.Db.ProductVariants.SingleAsync()).StockQuantity);
+        Assert.Equal(10, (await f.Db.Products.SingleAsync()).StockQuantity);
+
+        await f.Orders.UpdateOrderStatusAsync(order.Id, new() { Status = OrderStatus.Cancelled });
+        Assert.Equal(3, (await f.Db.ProductVariants.SingleAsync()).StockQuantity);
     }
 
     [Fact]

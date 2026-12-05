@@ -792,6 +792,9 @@ namespace onlineStore.Migrations
                     b.Property<decimal>("DiscountAmount")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<bool>("InventoryReserved")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
@@ -1412,6 +1415,9 @@ namespace onlineStore.Migrations
                     b.Property<string>("CustomDomain")
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
+
+                    b.Property<bool>("DeductInventoryOnOrderCreation")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Description")
                         .HasMaxLength(500)

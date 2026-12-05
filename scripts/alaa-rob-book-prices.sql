@@ -1,5 +1,4 @@
 -- Prices for the three books in the live Alaa Rob library.
--- The "Without Filter" game remains price-on-request.
 SET XACT_ABORT ON;
 BEGIN TRANSACTION;
 
