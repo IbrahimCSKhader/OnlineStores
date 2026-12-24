@@ -65,6 +65,14 @@ namespace onlineStore.Models
             if (normalizedPlatform == YouTube)
                 return NormalizeYouTubeUsername(normalizedUsername);
 
+            if (normalizedPlatform == Facebook)
+            {
+                var profileMatch = Regex.Match(normalizedUsername,
+                    @"(?:^|facebook\.com/)profile\.php\?id=(\d+)", RegexOptions.IgnoreCase);
+                if (profileMatch.Success)
+                    return $"profile.php?id={profileMatch.Groups[1].Value}";
+            }
+
             return normalizedUsername.TrimStart('@');
         }
 

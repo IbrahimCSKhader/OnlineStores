@@ -22,6 +22,7 @@ public class StoreThemeTemplatesTests
         StoreThemeTemplates.CategoryGrid,
         StoreThemeTemplates.Library,
         StoreThemeTemplates.Alaa,
+        StoreThemeTemplates.DudeSports,
     };
 
     [Theory]
@@ -36,6 +37,12 @@ public class StoreThemeTemplatesTests
     {
         Assert.True(StoreThemeTemplates.IsValid(" t "));
         Assert.Equal(StoreThemeTemplates.ElectroPulse, StoreThemeTemplates.NormalizeOrThrow(" t "));
+    }
+
+    [Fact]
+    public void DudeSports_CanBeSavedThroughStoreValidation()
+    {
+        Assert.Equal(StoreThemeTemplates.DudeSports, StoreThemeTemplates.NormalizeOrThrow(" s "));
     }
 
     [Fact]

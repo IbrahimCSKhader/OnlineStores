@@ -685,6 +685,17 @@ if (args.Contains("--seed-jubeh", StringComparer.OrdinalIgnoreCase))
     return;
 }
 
+if (args.Contains("--seed-dude-sports", StringComparer.OrdinalIgnoreCase))
+{
+    using var scope = app.Services.CreateScope();
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await context.Database.MigrateAsync();
+    await DudeSportsSeedData.SeedAsync(context,
+        scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>(),
+        scope.ServiceProvider.GetRequiredService<RoleManager<AppRole>>());
+    return;
+}
+
 if (!skipStartupSeed)
 {
     using var scope = app.Services.CreateScope();
