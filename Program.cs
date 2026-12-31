@@ -696,6 +696,19 @@ if (args.Contains("--seed-dude-sports", StringComparer.OrdinalIgnoreCase))
     return;
 }
 
+if (args.Contains("--seed-mawja-sweets", StringComparer.OrdinalIgnoreCase))
+{
+    using var scope = app.Services.CreateScope();
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await context.Database.MigrateAsync();
+    await scope.ServiceProvider.GetRequiredService<ISubscriptionService>().EnsureDefaultPlansSeededAsync();
+    await MawjaSweetsSeedData.SeedAsync(context,
+        scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>(),
+        scope.ServiceProvider.GetRequiredService<RoleManager<AppRole>>(),
+        scope.ServiceProvider.GetRequiredService<IEmailService>());
+    return;
+}
+
 if (!skipStartupSeed)
 {
     using var scope = app.Services.CreateScope();

@@ -23,6 +23,7 @@ public class StoreThemeTemplatesTests
         StoreThemeTemplates.Library,
         StoreThemeTemplates.Alaa,
         StoreThemeTemplates.DudeSports,
+        StoreThemeTemplates.MawjaSweets,
     };
 
     [Theory]
@@ -43,6 +44,12 @@ public class StoreThemeTemplatesTests
     public void DudeSports_CanBeSavedThroughStoreValidation()
     {
         Assert.Equal(StoreThemeTemplates.DudeSports, StoreThemeTemplates.NormalizeOrThrow(" s "));
+    }
+
+    [Fact]
+    public void MawjaSweets_CanBeSavedThroughStoreValidation()
+    {
+        Assert.Equal(StoreThemeTemplates.MawjaSweets, StoreThemeTemplates.NormalizeOrThrow(" m "));
     }
 
     [Fact]

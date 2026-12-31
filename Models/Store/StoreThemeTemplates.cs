@@ -19,10 +19,11 @@ namespace onlineStore.Models
         public const string Library = "K";
         public const string Alaa = "A";
         public const string DudeSports = "S";
+        public const string MawjaSweets = "M";
 
 
         public static readonly string[] AllowedValues =
-            [Default, L, F, P, B, Blue, Brown, Purple, Gold, DeepGreen, Red, ElectroPulse, AppNavbar, CategoryGrid, Library, Alaa, DudeSports];
+            [Default, L, F, P, B, Blue, Brown, Purple, Gold, DeepGreen, Red, ElectroPulse, AppNavbar, CategoryGrid, Library, Alaa, DudeSports, MawjaSweets];
 
         public static bool IsValid(string? value)
         {
