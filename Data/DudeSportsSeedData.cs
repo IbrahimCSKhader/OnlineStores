@@ -73,7 +73,9 @@ public static class DudeSportsSeedData
             store.CoverImageUrl = $"{Assets}/cream-hoodie.jpg";
         store.ThemeTemplate = StoreThemeTemplates.DudeSports;
         store.Language = StoreLanguages.Arabic;
-        store.IsCatalog = true;
+        store.IsCatalog = false;
+        store.RequireCustomerLoginForCheckout = false;
+        store.WhatsAppNumber = "0594671562";
         store.IsActive = true;
         store.IsDeleted = false;
 
